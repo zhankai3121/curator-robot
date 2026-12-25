@@ -1,0 +1,436 @@
+[
+  {
+    "day_number": 1,
+    "phase": "network_frontend",
+    "title": "Cookie 的 HttpOnly、Secure 與 SameSite 到底在防什麼？",
+    "angle_hint": "回頭翻自己以前寫的登入 API，發現只設了 Set-Cookie 卻漏掉 HttpOnly 跟 SameSite，用前後端開發者視角搞懂這三個 flag 分別擋哪種攻擊。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "MDN - Using HTTP cookies",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+      },
+      {
+        "title": "OWASP Session Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 2,
+    "phase": "network_frontend",
+    "title": "HTTPS 與 HSTS：為什麼已經裝了憑證還可能被降級？",
+    "angle_hint": "以前以為 Nginx 掛上 SSL 憑證就萬事大吉，剛搞懂首次連線 HTTP redirect 的空窗期與 Strict-Transport-Security 的角色。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "MDN - Strict-Transport-Security",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security"
+      },
+      {
+        "title": "OWASP HTTP Strict Transport Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 3,
+    "phase": "network_frontend",
+    "title": "CORS 設 Access-Control-Allow-Origin: * 搭配 Credentials 踩雷實錄",
+    "angle_hint": "抓 AI 寫的後端 Express/FastAPI CORS 設定時，常看到為了讓前端過關直接把 Origin 動態反射回去，拆解這樣為什麼等同把家門打開。",
+    "target_format": "THREAD",
+    "authoritative_urls": [
+      {
+        "title": "MDN - Cross-Origin Resource Sharing (CORS)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+      },
+      {
+        "title": "OWASP HTML5 Security Cheat Sheet - CORS",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 4,
+    "phase": "network_frontend",
+    "title": "XSS 的三種型態與為什麼 React/Vue 預設逃逸還是可能破防",
+    "angle_hint": "以前覺得用現代前端框架就免疫 XSS，結果看到專案裡到處是 dangerouslySetInnerHTML、v-html 跟未檢查的 javascript: URL 連結。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      },
+      {
+        "title": "MDN - Cross-site scripting (XSS)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS"
+      }
+    ]
+  },
+  {
+    "day_number": 5,
+    "phase": "network_frontend",
+    "title": "CSP（Content Security Policy）作為 XSS 的最後一道防線",
+    "angle_hint": "研究怎麼給舊網站加上 CSP Header，發現一開始直接擋太死會讓 GA 和 inline script 全爆掉，改用 Content-Security-Policy-Report-Only 的實戰心法。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "MDN - Content Security Policy (CSP)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
+      },
+      {
+        "title": "OWASP Content Security Policy Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 6,
+    "phase": "network_frontend",
+    "title": "CSRF 原理與為什麼只靠 SameSite 有時候還不夠",
+    "angle_hint": "用前後端送表單的直覺理解「借刀殺人」的 CSRF，以及 SPA 用 Authorization Header vs Cookie 認證在防禦上的差異，結尾開放討論實務做法。",
+    "target_format": "THREAD",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Cross-Site Request Forgery Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+      },
+      {
+        "title": "MDN - Cross-Site Request Forgery (CSRF)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF"
+      }
+    ]
+  },
+  {
+    "day_number": 7,
+    "phase": "db_security",
+    "title": "SQL Injection 原理與為什麼「用 ORM」還是有可能中招",
+    "angle_hint": "以前以為用了 ORM 就永遠不會被 SQLi，結果看到團隊（或 AI）在動態排序 ORDER BY、原生 raw query 裡用字串拼接欄位名，整理 Parameterized Query 與白名單映射的正確防禦。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      },
+      {
+        "title": "OWASP Query Parameterization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 8,
+    "phase": "network_infra",
+    "title": "Reverse Proxy 與 X-Forwarded-For 偽造：為什麼你的 IP 限流會被繞過？",
+    "angle_hint": "以前後端直接拿 req.headers['x-forwarded-for'] 來做 rate limit 跟寫 audit log，剛搞懂攻擊者可以自己塞假 header 繞過限流，必須在 Nginx/Express 正確設定 trusted proxy 層數。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "MDN - X-Forwarded-For",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For"
+      },
+      {
+        "title": "OWASP HTTP Headers Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 9,
+    "phase": "backend_api_auth",
+    "title": "密碼雜湊為什麼不能用 SHA-256？搞懂 Argon2id / bcrypt 與 Salt",
+    "angle_hint": "抓 AI 幫寫的簡易註冊範例，竟然用 hashlib.sha256 存密碼，解釋快速雜湊 vs 刻意變慢的密碼雜湊差別，以及為什麼每個帳號都要獨立 Salt。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Password Storage Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 10,
+    "phase": "db_security",
+    "title": "資料庫連線帳號別再用 root/postgres！最小權限原則實戰",
+    "angle_hint": "以前開 side project 或 docker-compose，後端 App 直接拿 DB superuser 帳號連線圖方便，學資安後才知道一旦 API 有洞，連 DROP TABLE 或讀寫系統檔都能做到，拆解 App 專用帳號怎麼切權限。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Database Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 11,
+    "phase": "backend_api_auth",
+    "title": "IDOR / BOLA（物件層級權限失效）：登入了不代表能看別人的訂單",
+    "angle_hint": "檢視自己寫過的 GET /api/orders/:id，發現 middleware 只驗了 JWT 有沒有登入，卻忘了檢查這筆 order.user_id 是不是目前登入者，原來這就是 OWASP API Top 10 第一名。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      },
+      {
+        "title": "OWASP API Security Top 10 - API1:2023 Broken Object Level Authorization",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+      }
+    ]
+  },
+  {
+    "day_number": 12,
+    "phase": "network_infra",
+    "title": "Docker 容器預設用 root 跑有多危險？Dockerfile 必補的安全設定",
+    "angle_hint": "回頭看自己以前抄來的 Dockerfile，完全沒寫 USER 指令也沒設只讀檔案系統，整理容器逃逸風險與加上非 root USER、multi-stage build 減少攻擊面的實務做法。",
+    "target_format": "THREAD",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Docker Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 13,
+    "phase": "backend_api_auth",
+    "title": "JWT 常見地雷：alg: none、弱密鑰與忘記檢查 aud/iss/exp",
+    "angle_hint": "以前接套件只呼叫 jwt.decode() 看到 payload 出來就覺得驗證成功，學資安後才知道驗證簽章、鎖定演算法白名單與撤銷機制的坑。",
+    "target_format": "THREAD",
+    "authoritative_urls": [
+      {
+        "title": "OWASP JSON Web Token Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html"
+      },
+      {
+        "title": "RFC 8725 - JSON Web Token Best Current Practices",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8725"
+      }
+    ]
+  },
+  {
+    "day_number": 14,
+    "phase": "backend_api_auth",
+    "title": "SSRF（伺服器端請求偽造）：做「網址預覽 / 匯入圖片」功能有多危險？",
+    "angle_hint": "很多後端都有幫使用者 fetch URL 抓縮圖的功能，若沒封鎖內網 IP 與雲端 Metadata 端點，後端就直接變成內網跳板。整理防禦要點（白名單、DNS 解析後驗 IP、禁 redirect 盲跟）。",
+    "target_format": "THREAD",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Server Side Request Forgery Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 15,
+    "phase": "network_frontend",
+    "title": "localStorage 存 JWT 真的不行嗎？Cookie 與 Storage 的安全取捨",
+    "angle_hint": "前後端面試跟實務吵最兇的話題：localStorage 怕 XSS、Cookie 怕 CSRF，整理剛搞懂的風險邊界與 BFF（Backend for Frontend）思路，開放式提問大家線上專案怎麼選。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP HTML5 Security Cheat Sheet - Local Storage",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 16,
+    "phase": "backend_api_auth",
+    "title": "Mass Assignment（大量賦值）：直接把 req.body 塞進 ORM update 的慘劇",
+    "angle_hint": "AI 寫 CRUD API 最愛直接 User.update(req.body)，如果使用者在 JSON 多塞一個 is_admin: true 或 role: admin 怎麼辦？說明 DTO / Allowlist Schema 驗證的重要。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Mass Assignment Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 17,
+    "phase": "db_security",
+    "title": "PostgreSQL / MySQL 不要直接開 0.0.0.0 對外！資料庫網路隔離與 TLS 加密",
+    "angle_hint": "以前上雲貪圖方便用本機 GUI 連 DB，直接把 Security Group 3306/5432 開對外，學資安後嚇死，整理 Private Subnet、SSH Tunnel / Bastion 與強制連線 TLS 的基本防線。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Database Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 18,
+    "phase": "backend_api_auth",
+    "title": "登入 API 的 Rate Limiting、帳號鎖定與錯誤訊息枚舉風險",
+    "angle_hint": "聚焦一個細節：登入失敗時回傳「帳號不存在」跟「密碼錯誤」的差異，會讓外部腳本直接枚舉出站內註冊名單（Account Enumeration），加上統一錯誤訊息與回應時間一致性的實務做法。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Authentication Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 19,
+    "phase": "network_infra",
+    "title": "Nginx 上線前必查的安全 config：server_tokens、目錄列舉與擋掉 .git/.env",
+    "angle_hint": "翻 Nginx access log 就會看到一堆掃描器整天打 /.env 跟 /.git/config，聚焦在 location 規則直接 return 404/403 與關掉 server_tokens、autoindex 的具體 config 檢查。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP HTTP Headers Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 20,
+    "phase": "db_security",
+    "title": "MongoDB / NoSQL 就沒有 Injection 嗎？拆解 NoSQL Injection 怎麼防",
+    "angle_hint": "針對 Node.js / Mongoose 直接把 JSON body 丟進 findOne 條件的具體地雷：如果傳進來不是字串而是帶 $ne/$gt 運算子的物件就會繞過查詢，解法是用 Zod/Pydantic 強制型別驗證。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 21,
+    "phase": "backend_api_auth",
+    "title": "檔案上傳功能踩雷大全：只檢查副檔名與 Content-Type 為什麼不夠？",
+    "angle_hint": "拆解檔案上傳 API 容易漏掉的防線：Content-Type 跟副檔名都能偽造，實務上要看 Magic Bytes、重新生成隨機檔名避開 Path Traversal、並且把檔案丟獨立靜態網域或 Object Storage（S3/R2）隔離執行。",
+    "target_format": "THREAD",
+    "authoritative_urls": [
+      {
+        "title": "OWASP File Upload Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 22,
+    "phase": "network_infra",
+    "title": "網域 DNS 也要防被冒用！工程師必懂的 SPF、DKIM、DMARC 是什麼？",
+    "angle_hint": "從系統寄驗證信被當垃圾信或怕網域被冒充寄釣魚信的角度，用白話講清 SPF（核對寄信 IP）、DKIM（數位簽章防竄改）、DMARC（驗不過時的處置策略）三者分工。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Transport Layer Security / Email Security References",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Email_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 23,
+    "phase": "backend_api_auth",
+    "title": "接金流或第三方 Webhook 沒驗簽章？搞懂 HMAC 簽章與 Replay Attack 防護",
+    "angle_hint": "接 Stripe/Line/綠界 Webhook 時，只讀 body 欄位不驗簽章就更新訂單超危險：必須用 raw body 算 HMAC、用 constant-time 比對（如 hmac.compare_digest），再搭 timestamp 容忍視窗擋重放攻擊。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP REST Security Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 24,
+    "phase": "db_security",
+    "title": "資料庫備份檔跟 Log 才是最大外洩破口？個資遮罩與加密金鑰管理",
+    "angle_hint": "很多專案 API 權限鎖很緊，卻在 debug log 印出整個 Authorization header 或明文 token（甚至把 prod SQL dump 傳到通訊軟體），聚焦 log 欄位脫敏跟備份加密管理。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Logging Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      },
+      {
+        "title": "OWASP Cryptographic Storage Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 25,
+    "phase": "backend_api_auth",
+    "title": "Race Condition（競態條件）：優惠券被領兩次、餘額扣成負數的資安視角",
+    "angle_hint": "並發扣款或領優惠券不只是普通 bug，也是常見業務邏輯漏洞（TOCTOU）：拆解 DB Transaction Isolation、SELECT FOR UPDATE 悲觀鎖、條件式 UPDATE（WHERE balance >= amount）與 Idempotency Key 的防禦。",
+    "target_format": "THREAD",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Abuse Case & Business Logic Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 26,
+    "phase": "network_infra",
+    "title": "把 .env 不小心 push 到 GitHub 怎麼辦？光 delete commit 其實沒用！",
+    "angle_hint": "不小心把 API Key 推上 public repo 時，光 force push 洗歷史完全沒用（掃描機器人幾秒就抓走了），正確急救順序是先立刻 Revoke/Rotate 金鑰，再清歷史並加上 pre-commit secret scan（gitleaks）。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Secrets Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 27,
+    "phase": "network_frontend",
+    "title": "Open Redirect（開放重新導向）：登入頁的 ?redirect= 參數暗藏釣魚陷阱",
+    "angle_hint": "登入成功後讀取 query.next 跳轉時，如果直接放行任意網址（包含 //evil.example.com 這種 protocol-relative URL），會被利用做成高可信度釣魚跳板，解法是嚴格限制同源相對路徑或白名單。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Unvalidated Redirects and Forwards Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 28,
+    "phase": "network_infra",
+    "title": "npm / PyPI 套件供應鏈安全：lockfile、Dependabot 與別亂裝冷門套件",
+    "angle_hint": "AI 寫 code 時偶爾會幻覺出不存在或拼錯的套件名（slopsquatting / typosquatting），聚焦檢查套件下載量與維護者、鎖死 lockfile（npm ci）與在 CI 跑依賴掃描的務實習慣。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Vulnerable Dependency Management Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 29,
+    "phase": "db_security",
+    "title": "多租戶 SaaS 怎麼防資料串房？PostgreSQL Row Level Security（RLS）入門筆記",
+    "angle_hint": "多租戶系統靠應用層每支 SQL 手動補 WHERE tenant_id = ? 很容易人為漏寫造成跨客戶外洩，整理把租戶隔離下沉到 PostgreSQL RLS Policy 的機制、搭配連線池（PgBouncer）要注意的 session context 重設坑。",
+    "target_format": "THREAD",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Multitenant Architecture Security / Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      }
+    ]
+  },
+  {
+    "day_number": 30,
+    "phase": "network_infra",
+    "title": "30 天全端轉學資安小結：從只求會動，到寫 code 前多想一步的清單",
+    "angle_hint": "精簡整理這 30 天跨前端、API、DB 與雲端部署最值得留下來的 5 個實際檢查習慣，務實分享這段學習心得。",
+    "target_format": "THREAD",
+    "authoritative_urls": [
+      {
+        "title": "OWASP Cheat Sheet Series Index",
+        "url": "https://cheatsheetseries.owasp.org/index.html"
+      }
+    ]
+  }
+]

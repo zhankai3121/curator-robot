@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "curator-robot"
+version = "0.1.0"
+description = "Threads security learning notes semi-automated AI curator with Telegram HITL review"
+readme = "PRD_v2Threads__AI_.md"
+requires-python = ">=3.11"
+dependencies = [
+    "sqlalchemy>=2.0.36,<2.1",
+    "alembic>=1.14.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "httpx>=0.28.0",
+    "python-telegram-bot>=21.9",
+    "apscheduler>=3.10.4,<4.0",
+    "google-genai>=1.0.0",
+    "beautifulsoup4>=4.12.3",
+    "cryptography>=44.0.0",
+    "tzdata>=2024.2",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40.0"]
+openai = ["openai>=1.58.0"]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+curator-robot = "curator_robot.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

@@ -1,0 +1,24 @@
+{
+  "profile_id": "my_custom_bot",
+  "display_name": "我的自訂 Threads AI 小編",
+  "domain_description": "範例：咖啡沖煮 / 健身飲食 / 英文學習 / 個人理財 / 軟體開發等任意領域",
+  "badge_emoji": "✨",
+  "card_title": "貼文草稿審核",
+  "cheat_sheet_title": "今日重點小抄",
+  "trusted_domains": [],
+  "enable_security_exploit_guard": false,
+  "banned_style_phrases": [
+    "總而言之",
+    "這不僅是",
+    "希望對你有幫助",
+    "值得我們深思",
+    "讓我們一起來看看",
+    "乾貨",
+    "必看",
+    "行動呼籲",
+    "收藏起來"
+  ],
+  "news_ratio": 0.2,
+  "rss_feeds": [],
+  "news_keywords": []
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "day_number": 1,
+    "phase": "basics",
+    "title": "範例 Day 1：填入你的第一個單篇短筆記主題",
+    "angle_hint": "填入你想切入的個人經驗或觀察視角（例如：以前踩過的坑、實測發現的反直覺細節）。",
+    "target_format": "SINGLE",
+    "authoritative_urls": [
+      {
+        "title": "範例參考資料標題（請換成你領域的權威文章或官方文件）",
+        "url": "https://example.com/your-reference-article"
+      }
+    ]
+  },
+  {
+    "day_number": 2,
+    "phase": "deep_dive",
+    "title": "範例 Day 2：填入你的第一個長串文（3～5 則）主題",
+    "angle_hint": "適合拆成 3～5 則連發的步驟拆解、比較心得或常見迷思整理，結尾留開放式問題。",
+    "target_format": "THREAD",
+    "authoritative_urls": [
+      {
+        "title": "範例參考資料標題",
+        "url": "https://example.com/your-deep-dive-reference"
+      }
+    ]
+  }
+]
